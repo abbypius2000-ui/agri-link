@@ -109,3 +109,144 @@
   accent-color: #247447;
 }
 
+/* =================================
+   AGROVEX ADVANCED ACCOUNT PROFILE
+================================= */
+
+.account-page {
+  padding: 20px 16px 100px;
+  background: #f6f8f5;
+  color: #183b2a;
+  min-height: 100vh;
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.account-header h2 {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.account-header p {
+  color: #64746a;
+  font-size: 13px;
+}
+
+.profile-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e2f0e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.profile-completion,
+.account-card {
+  background: #ffffff;
+  border: 1px solid #e4ebe5;
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+}
+
+.profile-completion h3,
+.account-card h3 {
+  font-size: 16px;
+  margin: 0 0 9px;
+}
+
+.profile-completion p,
+.account-card p {
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.completion-track {
+  height: 8px;
+  background: #e8eee9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 14px 0 8px;
+}
+
+.completion-progress {
+  width: 0%;
+  height: 100%;
+  background: #247447;
+  border-radius: 20px;
+}
+
+.profile-completion small {
+  color: #718078;
+  font-size: 11px;
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.account-info span {
+  color: #78847c;
+  font-size: 12px;
+}
+
+.account-info strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-card button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-card .primary {
+  background: #247447;
+  color: white;
+  border: none;
+}
+
+.account-card .secondary {
+  background: #eef5ef;
+  color: #247447;
+  border: 1px solid #d6e6d9;
+}
+
+#accountRoles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.role-tag {
+  display: inline-block;
+  background: #eaf5ed;
+  color: #247447;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  }
+  
+
