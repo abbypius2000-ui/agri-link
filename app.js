@@ -142,6 +142,11 @@ registrationForm.addEventListener("submit", event => {
   const confirmPassword =
     document.querySelector("#confirmPassword").value;
   
+  // Collect user registration information
+const fullName = document.querySelector("#fullName").value.trim();
+const phone = document.querySelector("#phone").value.trim();
+const email = document.querySelector("#email").value.trim();
+const country = document.querySelector("#country").value;
   // Check selected user roles
   const selectedRoles = Array.from(
     registrationForm.querySelectorAll(
