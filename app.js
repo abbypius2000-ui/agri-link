@@ -142,6 +142,19 @@ registrationForm.addEventListener("submit", event => {
   const confirmPassword =
     document.querySelector("#confirmPassword").value;
   
+  // Save AGROVEX user profile
+const userProfile = {
+  fullName: fullName,
+  phone: phone,
+  email: email,
+  country: country,
+  roles: selectedRoles
+};
+
+localStorage.setItem(
+  "agrovexProfile",
+  JSON.stringify(userProfile)
+);
   // Collect user registration information
 const fullName = document.querySelector("#fullName").value.trim();
 const phone = document.querySelector("#phone").value.trim();
