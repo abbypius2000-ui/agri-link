@@ -1,1 +1,11 @@
-{"name":"AGRI-LINK","short_name":"AGRI-LINK","start_url":"./","display":"standalone","background_color":"#f6f8f5","theme_color":"#174b32","description":"Agricultural value chain marketplace","icons":[]}
+
+{
+  "name": "AGROVEX",
+  "short_name": "AGROVEX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#174b32",
+  "description": "AGROVEX agricultural value chain marketplace",
+  "icons": []
+}
