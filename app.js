@@ -224,4 +224,5 @@ document.getElementById("accountNav").onclick = () => {
 
 renderCategories();
 renderListings();
+loadAccountProfile();
 
