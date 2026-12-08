@@ -205,6 +205,46 @@ const editProfileBtn = document.getElementById("editProfileBtn");
 const editProfileSection = document.getElementById("editProfileSection");
 
 editProfileBtn.onclick = () => {
+  
+// SAVE EDITED AGROVEX PROFILE
+const editProfileForm = document.getElementById("editProfileForm");
+
+editProfileForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
+
+  if (!profile) {
+    alert("Hakuna taarifa za akaunti zilizopatikana.");
+    return;
+  }
+
+  profile.fullName =
+    document.getElementById("editFullName").value.trim();
+
+  profile.phone =
+    document.getElementById("editPhone").value.trim();
+
+  profile.email =
+    document.getElementById("editEmail").value.trim();
+
+  profile.country =
+    document.getElementById("editCountry").value;
+
+  localStorage.setItem(
+    "agrovexProfile",
+    JSON.stringify(profile)
+  );
+
+  loadAccountProfile();
+
+  editProfileSection.hidden = true;
+
+  alert("Taarifa zako zimebadilishwa kikamilifu!");
+});
+
   const profile = JSON.parse(
     localStorage.getItem("agrovexProfile")
   );
