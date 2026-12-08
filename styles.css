@@ -1,1 +1,78 @@
-:root{--green:#174b32;--green2:#28764b;--lime:#e8f1e8;--gold:#e6b84d;--ink:#17251d;--muted:#68766d;--bg:#f6f8f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}.topbar{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 920px)/2));border-bottom:1px solid #e8ede8;position:sticky;top:0;z-index:3}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:38px;height:38px;background:var(--green);color:white;border-radius:11px;display:grid;place-items:center;font-size:22px;font-weight:800}.brand strong{display:block;letter-spacing:.6px;color:var(--green)}.brand small{display:block;color:var(--muted);font-size:10px}.ghost{border:0;background:#eef4ef;color:var(--green);padding:9px 13px;border-radius:9px;font-weight:700}.hero{background:linear-gradient(135deg,#123d29,#28764b);color:white;padding:32px 20px 27px}.hero>*{max-width:880px;margin-left:auto;margin-right:auto}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#d6e9d8}.hero h1{font-size:clamp(26px,6vw,43px);line-height:1.12;margin-top:10px;margin-bottom:12px;max-width:800px}.hero p:not(.eyebrow){color:#e0eee3;line-height:1.55}.search{margin-top:22px;background:white;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:10px;color:#52715d}.search input{border:0;outline:0;width:100%;padding:15px 0;font-size:14px}.section{max-width:920px;margin:25px auto;padding:0 17px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section h2{font-size:18px;margin:0}.muted{font-size:12px;color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.category{background:white;border:1px solid #e8eee8;border-radius:13px;padding:13px 5px;text-align:center;color:var(--green);font-weight:650;font-size:12px}.category b{display:block;font-size:23px;margin-bottom:6px}.listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.listing{background:white;border:1px solid #e7ede7;border-radius:13px;padding:14px}.listing .tag{font-size:10px;color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:.5px}.listing h3{font-size:15px;margin:8px 0 5px}.listing p{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}.price{font-size:13px;font-weight:800;color:var(--green)}.cta{max-width:886px;margin:28px auto;padding:21px;background:#e9f1e8;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:15px}.cta h2{margin:0 0 6px;font-size:18px;color:var(--green)}.cta p{margin:0;color:#566b5c;font-size:13px}.primary{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:10px;font-weight:750;white-space:nowrap}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5ebe5;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:4}.nav-item{border:0;background:none;color:#718076;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:55px}.nav-item span{font-size:10px}.nav-item.active{color:var(--green);font-weight:800}dialog{border:0;border-radius:16px;max-width:420px;width:calc(100% - 32px);padding:20px;box-shadow:0 18px 60px #0003}dialog::backdrop{background:#10251ab0}.dialog-head{display:flex;justify-content:space-between;align-items:center}.note{background:#f1f5f1;padding:10px;border-radius:8px;color:#58695d;font-size:12px;line-height:1.5}@media(min-width:700px){.hero{padding-top:48px;padding-bottom:40px}.categories{grid-template-columns:repeat(8,1fr)}.listings{grid-template-columns:repeat(3,1fr)}.bottom-nav{max-width:560px;left:50%;transform:translateX(-50%);border:1px solid #e5ebe5;border-radius:16px 16px 0 0}}@media(max-width:420px){.categories{grid-template-columns:repeat(4,1fr)}.cta{margin:20px 14px;align-items:flex-start;flex-direction:column}.listings{grid-template-columns:1fr}}
+
+/* AGROVEX REGISTRATION FORM */
+
+#registrationDialog {
+  width: min(92%, 480px);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: none;
+  border-radius: 18px;
+  padding: 22px;
+  background: #ffffff;
+  color: #183b2a;
+}
+
+#registrationDialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#registrationDialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#registrationDialog label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+#registrationDialog input:not([type="checkbox"]),
+#registrationDialog select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #d5dfd7;
+  border-radius: 9px;
+  background: #f8faf8;
+  font-size: 15px;
+  outline: none;
+}
+
+#registrationDialog input:focus,
+#registrationDialog select:focus {
+  border-color: #247447;
+  box-shadow: 0 0 0 2px rgba(36, 116, 71, 0.12);
+}
+
+#registrationDialog .policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+#registrationDialog .policy input {
+  margin-top: 3px;
+}
+
+#registrationDialog .note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64746a;
+}
+
+#registrationDialog button.primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  #registrationDialog {
+    padding: 18px;
+  }
+}
