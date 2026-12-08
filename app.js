@@ -200,7 +200,37 @@ document.querySelector("#closeDialog").onclick = () => {
   document.querySelector("#infoDialog").close();
 };
 
+// AGROVEX EDIT PROFILE
+const editProfileBtn = document.getElementById("editProfileBtn");
+const editProfileSection = document.getElementById("editProfileSection");
 
+editProfileBtn.onclick = () => {
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
+
+  if (!profile) {
+    alert("Hakuna taarifa za akaunti zilizopatikana.");
+    return;
+  }
+
+  document.getElementById("editFullName").value =
+    profile.fullName || "";
+
+  document.getElementById("editPhone").value =
+    profile.phone || "";
+
+  document.getElementById("editEmail").value =
+    profile.email || "";
+
+  document.getElementById("editCountry").value =
+    profile.country || "Tanzania";
+
+  editProfileSection.hidden = false;
+  editProfileSection.scrollIntoView({
+    behavior: "smooth"
+  });
+};
 // AGROVEX PAGE NAVIGATION
 
 const accountPage = document.getElementById("accountPage");
