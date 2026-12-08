@@ -134,58 +134,62 @@ function loadAccountProfile() {
     rolesContainer.appendChild(tag);
   });
 }
+
+
 // Registration form validation
 registrationForm.addEventListener("submit", event => {
   event.preventDefault();
 
+  // Collect user information
+  const fullName = document.querySelector("#fullName").value.trim();
+  const phone = document.querySelector("#phone").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const country = document.querySelector("#country").value;
+
   const password = document.querySelector("#password").value;
   const confirmPassword =
     document.querySelector("#confirmPassword").value;
-  
-  // Save AGROVEX user profile
-const userProfile = {
-  fullName: fullName,
-  phone: phone,
-  email: email,
-  country: country,
-  roles: selectedRoles
-};
 
-localStorage.setItem(
-  "agrovexProfile",
-  JSON.stringify(userProfile)
-);
-  loadAccountProfile();
-  // Collect user registration information
-const fullName = document.querySelector("#fullName").value.trim();
-const phone = document.querySelector("#phone").value.trim();
-const email = document.querySelector("#email").value.trim();
-const country = document.querySelector("#country").value;
   // Check selected user roles
   const selectedRoles = Array.from(
     registrationForm.querySelectorAll(
       'input[name="roles"]:checked'
     )
   ).map(input => input.value);
+
   if (selectedRoles.length === 0) {
     alert("Tafadhali chagua angalau jukumu moja.");
     return;
   }
-  
 
   if (password !== confirmPassword) {
     alert("Nenosiri halifanani. Tafadhali jaribu tena.");
     return;
   }
 
-  
+  // Save AGROVEX user profile
+  const userProfile = {
+    fullName: fullName,
+    phone: phone,
+    email: email,
+    country: country,
+    roles: selectedRoles
+  };
+
+  localStorage.setItem(
+    "agrovexProfile",
+    JSON.stringify(userProfile)
+  );
+
+  // Update account profile
+  loadAccountProfile();
+
   alert(
     "Hongera! Fomu imekamilisha ukaguzi wa awali.\n\n" +
     "Majukumu yako yaliyochaguliwa:\n" +
     selectedRoles.join(", ") +
     "\n\nUsajili halisi utawezeshwa baada ya kuunganisha database na mfumo salama wa akaunti."
   );
-  
 
   registrationDialog.close();
   registrationForm.reset();
