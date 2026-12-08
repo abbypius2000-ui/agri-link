@@ -117,8 +117,7 @@ registrationForm.addEventListener("submit", event => {
     registrationForm.querySelectorAll(
       'input[name="roles"]:checked'
     )
-  ).map(input => input.value);alert("Majukumu yaliyosomwa: " + selectedRoles.join(", "));
-
+  ).map(input => input.value);
   if (selectedRoles.length === 0) {
     alert("Tafadhali chagua angalau jukumu moja.");
     return;
