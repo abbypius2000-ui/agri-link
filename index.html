@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174b32">
+  <meta name="description" content="AGRI-LINK connects the agricultural value chain.">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+  <title>AGRI-LINK</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>AGRI-LINK</strong><small>Connecting the agricultural value chain</small></div></div>
+    <button id="langBtn" class="ghost" aria-label="Change language">EN</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-sw="MTANDAO WA KILIMO" data-en="AGRICULTURAL NETWORK">MTANDAO WA KILIMO</p>
+      <h1 data-sw="Unganisha biashara yako na mnyororo mzima wa thamani wa kilimo." data-en="Connect your business to the entire agricultural value chain.">Unganisha biashara yako na mnyororo mzima wa thamani wa kilimo.</h1>
+      <p data-sw="Tafuta mazao, pembejeo, maghala, processing, usafirishaji na masoko sehemu moja." data-en="Discover produce, inputs, storage, processing, logistics and markets in one place.">Tafuta mazao, pembejeo, maghala, processing, usafirishaji na masoko sehemu moja.</p>
+      <div class="search"><span>⌕</span><input id="searchInput" placeholder="Tafuta mazao au huduma..." aria-label="Search listings"></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><h2 data-sw="Makundi ya huduma" data-en="Explore categories">Makundi ya huduma</h2><span class="muted">AGRI-LINK</span></div>
+      <div id="categories" class="categories"></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><h2 data-sw="Matangazo ya mfano" data-en="Sample listings">Matangazo ya mfano</h2><span id="resultCount" class="muted"></span></div>
+      <div id="listings" class="listings"></div>
+    </section>
+    <section class="cta">
+      <div><h2 data-sw="Jiunge na mtandao wa kilimo" data-en="Join the agricultural network">Jiunge na mtandao wa kilimo</h2><p data-sw="Usajili wa awali ni bure. Tengeneza wasifu wa biashara yako." data-en="Initial registration is free. Create your business profile.">Usajili wa awali ni bure. Tengeneza wasifu wa biashara yako.</p></div>
+      <button id="joinBtn" class="primary" data-sw="Anza sasa" data-en="Get started">Anza sasa</button>
+    </section>
+  </main>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-sw="Nyumbani" data-en="Home">⌂<span>Nyumbani</span></button>
+    <button class="nav-item" data-sw="Soko" data-en="Market" id="marketNav">▦<span>Soko</span></button>
+    <button class="nav-item" data-sw="Mtandao" data-en="Network" id="networkNav">◎<span>Mtandao</span></button>
+    <button class="nav-item" data-sw="Akaunti" data-en="Account" id="accountNav">◉<span>Akaunti</span></button>
+  </nav>
+  <dialog id="infoDialog">
+    <div class="dialog-head"><strong id="dialogTitle">AGRI-LINK</strong><button id="closeDialog" class="ghost">✕</button></div>
+    <p id="dialogText"></p>
+    <p class="note">Hii ni prototype ya majaribio. Usajili, mawasiliano na miamala halisi vitaunganishwa kwenye hatua zinazofuata.</p>
+  </dialog>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  </script>
+</body></html>
