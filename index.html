@@ -71,7 +71,52 @@
       <button id="closeDialog" class="ghost">✕</button>
     </div>
     <p id="dialogText"></p>
-    <p class="note">Hii ni prototype ya majaribio. Usajili, mawasiliano na miamala halisi vitaunganishwa kwenye hatua zinazofuata.</p>
+    <p class="note">AGROVEX registration and other services will be connected to secure systems during development.</p>
+  </dialog>
+
+  <!-- AGROVEX REGISTRATION FORM -->
+  <dialog id="registrationDialog">
+    <div class="dialog-head">
+      <strong>AGROVEX Registration</strong>
+      <button id="closeRegistration" class="ghost" type="button">✕</button>
+    </div>
+
+    <form id="registrationForm">
+      <label for="fullName">Full name / Majina kamili</label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name" required minlength="3" placeholder="Enter your full name">
+
+      <label for="phone">Phone number / Namba ya simu</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+255 7XX XXX XXX">
+
+      <label for="email">Email address / Barua pepe (optional)</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="example@email.com">
+
+      <label for="password">Password / Nenosiri</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+
+      <label for="confirmPassword">Confirm password / Thibitisha nenosiri</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat your password">
+
+      <label for="country">Country / Nchi</label>
+      <select id="country" name="country" required>
+        <option value="Tanzania" selected>Tanzania</option>
+        <option value="Kenya">Kenya</option>
+        <option value="Uganda">Uganda</option>
+        <option value="Rwanda">Rwanda</option>
+        <option value="Burundi">Burundi</option>
+        <option value="South Sudan">South Sudan</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label class="policy">
+        <input type="checkbox" id="acceptPolicy" required>
+        I agree to the AGROVEX Registration Policy.
+      </label>
+
+      <p class="note">Registration is free. Business verification may be required for verified business status. This form is currently a prototype and does not create a real account yet.</p>
+
+      <button class="primary" type="submit">Continue / Endelea</button>
+    </form>
   </dialog>
 
   <script src="app.js"></script>
