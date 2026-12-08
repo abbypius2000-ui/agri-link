@@ -1,20 +1,145 @@
-const categories=[["🌾","Mazao"],["🌱","Pembejeo"],["🚜","Vifaa"],["🏬","Maghala"],["🏭","Processing"],["📦","Packaging"],["🚚","Usafirishaji"],["🛒","Masoko"]];
-const listings=[
- {type:"Mazao",name:"Mpunga — Morogoro",detail:"Mfano wa tangazo · tani 5 zinapatikana",price:"TZS 120,000 / gunia"},
- {type:"Pembejeo",name:"Mbegu za mahindi",detail:"Mfano wa tangazo · pakiti mbalimbali",price:"Omba bei"},
- {type:"Maghala",name:"Huduma ya ghala",detail:"Mfano wa huduma · nafasi ya kuhifadhi",price:"Omba quotation"},
- {type:"Processing",name:"Kukoboa mpunga",detail:"Mfano wa huduma · huduma ya processing",price:"Omba quotation"},
- {type:"Usafirishaji",name:"Usafiri wa mazao",detail:"Mfano wa huduma · malori yanapatikana",price:"Omba quotation"},
- {type:"Masoko",name:"Mnunuzi wa mazao",detail:"Mfano wa fursa · buyer connection",price:"Wasiliana"}
+
+const categories = [
+  ["🌾", "Mazao"],
+  ["🌱", "Pembejeo"],
+  ["🚜", "Vifaa"],
+  ["🏬", "Maghala"],
+  ["🏭", "Processing"],
+  ["📦", "Packaging"],
+  ["🚚", "Usafirishaji"],
+  ["🛒", "Masoko"]
 ];
-const catEl=document.querySelector("#categories"), listEl=document.querySelector("#listings"), search=document.querySelector("#searchInput");
-let lang="sw", selected="All";
-function renderCategories(){catEl.innerHTML=categories.map(([icon,name])=>`<button class="category" data-category="${name}"><b>${icon}</b>${name}</button>`).join("");catEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.category;renderListings()})}
-function renderListings(){const q=search.value.toLowerCase();const rows=listings.filter(x=>(selected==="All"||x.type===selected)&&(x.name+" "+x.detail+" "+x.type).toLowerCase().includes(q));listEl.innerHTML=rows.map(x=>`<article class="listing"><span class="tag">${x.type}</span><h3>${x.name}</h3><p>${x.detail}</p><div class="price">${x.price}</div></article>`).join("")||"<p>Hakuna matokeo yaliyopatikana.</p>";document.querySelector("#resultCount").textContent=rows.length+" listings"}
-function showInfo(title,text){document.querySelector("#dialogTitle").textContent=title;document.querySelector("#dialogText").textContent=text;document.querySelector("#infoDialog").showModal()}
-search.addEventListener("input",renderListings);
-document.querySelector("#langBtn").onclick=()=>{lang=lang==="sw"?"en":"sw";document.querySelector("#langBtn").textContent=lang==="sw"?"EN":"SW";document.documentElement.lang=lang;document.querySelectorAll("[data-sw]").forEach(el=>el.textContent=el.dataset[lang]);search.placeholder=lang==="sw"?"Tafuta mazao au huduma...":"Search products or services...";renderCategories()};
-document.querySelector("#joinBtn").onclick=()=>showInfo("AGRI-LINK registration","Usajili halisi utaunganishwa na database kwenye hatua ya authentication. Kwa sasa hii ni demo ya interface.");
-document.querySelector("#closeDialog").onclick=()=>document.querySelector("#infoDialog").close();
-["marketNav","networkNav","accountNav"].forEach((id)=>document.getElementById(id).onclick=()=>showInfo("AGRI-LINK","Sehemu hii itawezeshwa kwenye hatua zinazofuata za development."));
-renderCategories();renderListings();
+
+const listings = [
+  {type:"Mazao",name:"Mpunga — Morogoro",detail:"Mfano wa tangazo · tani 5 zinapatikana",price:"TZS 120,000 / gunia"},
+  {type:"Pembejeo",name:"Mbegu za mahindi",detail:"Mfano wa tangazo · pakiti mbalimbali",price:"Omba bei"},
+  {type:"Maghala",name:"Huduma ya ghala",detail:"Mfano wa huduma · nafasi ya kuhifadhi",price:"Omba quotation"},
+  {type:"Processing",name:"Kukoboa mpunga",detail:"Mfano wa huduma · huduma ya processing",price:"Omba quotation"},
+  {type:"Usafirishaji",name:"Usafiri wa mazao",detail:"Mfano wa huduma · malori yanapatikana",price:"Omba quotation"},
+  {type:"Masoko",name:"Mnunuzi wa mazao",detail:"Mfano wa fursa · buyer connection",price:"Wasiliana"}
+];
+
+const catEl = document.querySelector("#categories");
+const listEl = document.querySelector("#listings");
+const search = document.querySelector("#searchInput");
+
+const registrationDialog = document.querySelector("#registrationDialog");
+const registrationForm = document.querySelector("#registrationForm");
+
+let lang = "sw";
+let selected = "All";
+
+function renderCategories() {
+  catEl.innerHTML = categories.map(([icon, name]) =>
+    `<button class="category" data-category="${name}">
+      <b>${icon}</b>${name}
+    </button>`
+  ).join("");
+
+  catEl.querySelectorAll("button").forEach(button => {
+    button.onclick = () => {
+      selected = button.dataset.category;
+      renderListings();
+    };
+  });
+}
+
+function renderListings() {
+  const q = search.value.toLowerCase();
+
+  const rows = listings.filter(item =>
+    (selected === "All" || item.type === selected) &&
+    (item.name + " " + item.detail + " " + item.type)
+      .toLowerCase().includes(q)
+  );
+
+  listEl.innerHTML = rows.map(item =>
+    `<article class="listing">
+      <span class="tag">${item.type}</span>
+      <h3>${item.name}</h3>
+      <p>${item.detail}</p>
+      <div class="price">${item.price}</div>
+    </article>`
+  ).join("") || "<p>Hakuna matokeo yaliyopatikana.</p>";
+
+  document.querySelector("#resultCount").textContent =
+    rows.length + " listings";
+}
+
+function showInfo(title, message) {
+  document.querySelector("#dialogTitle").textContent = title;
+  document.querySelector("#dialogText").textContent = message;
+  document.querySelector("#infoDialog").showModal();
+}
+
+search.addEventListener("input", renderListings);
+
+document.querySelector("#langBtn").onclick = () => {
+  lang = lang === "sw" ? "en" : "sw";
+
+  document.querySelector("#langBtn").textContent =
+    lang === "sw" ? "EN" : "SW";
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-sw]").forEach(element => {
+    element.textContent = element.dataset[lang];
+  });
+
+  search.placeholder =
+    lang === "sw"
+      ? "Tafuta mazao au huduma..."
+      : "Search products or services...";
+
+  renderCategories();
+};
+
+// Open registration form
+document.querySelector("#joinBtn").onclick = () => {
+  registrationDialog.showModal();
+};
+
+// Close registration form
+document.querySelector("#closeRegistration").onclick = () => {
+  registrationDialog.close();
+};
+
+// Registration form validation
+registrationForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const password = document.querySelector("#password").value;
+  const confirmPassword =
+    document.querySelector("#confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    alert("Nenosiri halifanani. Tafadhali jaribu tena.");
+    return;
+  }
+
+  alert(
+    "Hongera! Fomu imekamilisha ukaguzi wa awali. " +
+    "Usajili halisi utawezeshwa baada ya kuunganisha database na mfumo salama wa akaunti."
+  );
+
+  registrationDialog.close();
+  registrationForm.reset();
+});
+
+// Close information dialog
+document.querySelector("#closeDialog").onclick = () => {
+  document.querySelector("#infoDialog").close();
+};
+
+// Navigation placeholders
+["marketNav", "networkNav", "accountNav"].forEach(id => {
+  document.getElementById(id).onclick = () => {
+    showInfo(
+      "AGROVEX",
+      "Sehemu hii itawezeshwa kwenye hatua zinazofuata za development."
+    );
+  };
+});
+
+renderCategories();
+renderListings();
