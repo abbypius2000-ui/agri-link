@@ -76,3 +76,36 @@
     padding: 18px;
   }
 }
+
+/* AGROVEX USER ROLE SELECTION */
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #d5dfd7;
+  border-radius: 10px;
+  background: #f8faf8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.role-option:has(input:checked) {
+  border-color: #247447;
+  background: #eaf5ed;
+}
+
+.role-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #247447;
+}
+
