@@ -155,6 +155,7 @@ localStorage.setItem(
   "agrovexProfile",
   JSON.stringify(userProfile)
 );
+  loadAccountProfile();
   // Collect user registration information
 const fullName = document.querySelector("#fullName").value.trim();
 const phone = document.querySelector("#phone").value.trim();
