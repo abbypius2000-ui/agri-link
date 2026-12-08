@@ -104,6 +104,36 @@ document.querySelector("#closeRegistration").onclick = () => {
   registrationDialog.close();
 };
 
+// LOAD AGROVEX ACCOUNT PROFILE
+function loadAccountProfile() {
+  const savedProfile = localStorage.getItem("agrovexProfile");
+
+  if (!savedProfile) return;
+
+  const profile = JSON.parse(savedProfile);
+
+  document.getElementById("profileFullName").textContent =
+    profile.fullName || "Not provided";
+
+  document.getElementById("profilePhone").textContent =
+    profile.phone || "Not provided";
+
+  document.getElementById("profileEmail").textContent =
+    profile.email || "Not provided";
+
+  document.getElementById("profileCountry").textContent =
+    profile.country || "Not provided";
+
+  const rolesContainer = document.getElementById("accountRoles");
+  rolesContainer.replaceChildren();
+
+  profile.roles.forEach(role => {
+    const tag = document.createElement("span");
+    tag.className = "role-tag";
+    tag.textContent = role;
+    rolesContainer.appendChild(tag);
+  });
+}
 // Registration form validation
 registrationForm.addEventListener("submit", event => {
   event.preventDefault();
