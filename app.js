@@ -111,6 +111,19 @@ registrationForm.addEventListener("submit", event => {
   const password = document.querySelector("#password").value;
   const confirmPassword =
     document.querySelector("#confirmPassword").value;
+  
+  // Check selected user roles
+  const selectedRoles = Array.from(
+    registrationForm.querySelectorAll(
+      'input[name="roles"]:checked'
+    )
+  ).map(input => input.value);
+
+  if (selectedRoles.length === 0) {
+    alert("Tafadhali chagua angalau jukumu moja.");
+    return;
+  }
+  
 
   if (password !== confirmPassword) {
     alert("Nenosiri halifanani. Tafadhali jaribu tena.");
