@@ -211,7 +211,11 @@ const editProfileForm = document.getElementById("editProfileForm");
 
 editProfileForm.addEventListener("submit", event => {
   event.preventDefault();
-
+  
+// CANCEL EDIT PROFILE
+document.getElementById("cancelEditProfile").onclick = () => {
+  editProfileSection.hidden = true;
+};
   const profile = JSON.parse(
     localStorage.getItem("agrovexProfile")
   );
