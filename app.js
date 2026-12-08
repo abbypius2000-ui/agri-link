@@ -130,10 +130,14 @@ registrationForm.addEventListener("submit", event => {
     return;
   }
 
+  
   alert(
-    "Hongera! Fomu imekamilisha ukaguzi wa awali. " +
-    "Usajili halisi utawezeshwa baada ya kuunganisha database na mfumo salama wa akaunti."
+    "Hongera! Fomu imekamilisha ukaguzi wa awali.\n\n" +
+    "Majukumu yako yaliyochaguliwa:\n" +
+    selectedRoles.join(", ") +
+    "\n\nUsajili halisi utawezeshwa baada ya kuunganisha database na mfumo salama wa akaunti."
   );
+  
 
   registrationDialog.close();
   registrationForm.reset();
