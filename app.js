@@ -147,8 +147,43 @@ document.querySelector("#closeDialog").onclick = () => {
   document.querySelector("#infoDialog").close();
 };
 
-// Navigation placeholders
-["marketNav", "networkNav", "accountNav"].forEach(id => {
+
+// AGROVEX PAGE NAVIGATION
+
+const accountPage = document.getElementById("accountPage");
+const mainPage = document.querySelector("main");
+
+function showPage(page) {
+  if (page === "account") {
+    mainPage.hidden = true;
+    accountPage.hidden = false;
+  } else {
+    mainPage.hidden = false;
+    accountPage.hidden = true;
+  }
+
+  document.querySelectorAll(".bottom-nav .nav-item")
+    .forEach(button => button.classList.remove("active"));
+
+  if (page === "account") {
+    document.getElementById("accountNav").classList.add("active");
+  } else {
+    document.querySelector(".bottom-nav .nav-item").classList.add("active");
+  }
+}
+
+// Home navigation
+document.querySelector(".bottom-nav .nav-item").onclick = () => {
+  showPage("home");
+};
+
+// Account navigation
+document.getElementById("accountNav").onclick = () => {
+  showPage("account");
+};
+
+// Other navigation placeholders
+["marketNav", "networkNav"].forEach(id => {
   document.getElementById(id).onclick = () => {
     showInfo(
       "AGROVEX",
@@ -159,3 +194,4 @@ document.querySelector("#closeDialog").onclick = () => {
 
 renderCategories();
 renderListings();
+
