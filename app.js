@@ -406,6 +406,10 @@ document.getElementById("confirmAddRoleBtn").onclick = () => {
   const profile = JSON.parse(
     localStorage.getItem("agrovexProfile")
   );
+  // CANCEL ADD ROLE
+document.getElementById("cancelAddRoleBtn").onclick = () => {
+  addRoleSection.hidden = true;
+};
 
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
