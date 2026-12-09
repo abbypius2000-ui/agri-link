@@ -111,6 +111,21 @@ function loadAccountProfile() {
   if (!savedProfile) return;
 
   const profile = JSON.parse(savedProfile);
+  // CALCULATE PROFILE COMPLETION
+const completionFields = [
+  profile.fullName,
+  profile.phone,
+  profile.email,
+  profile.country
+];
+
+const completedFields = completionFields.filter(
+  field => field && field.trim() !== ""
+).length;
+
+const completionPercentage = Math.round(
+  (completedFields / completionFields.length) * 100
+);
 
   document.getElementById("profileFullName").textContent =
     profile.fullName || "Not provided";
