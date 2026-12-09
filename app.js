@@ -388,6 +388,10 @@ document.getElementById("saveRolesBtn").onclick = () => {
     behavior: "smooth"
   });
 };
+// CANCEL MANAGE ROLES
+document.getElementById("cancelRolesBtn").onclick = () => {
+  manageRolesSection.hidden = true;
+};
 // AGROVEX PAGE NAVIGATION
 
 const accountPage = document.getElementById("accountPage");
