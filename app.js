@@ -296,6 +296,63 @@ document.getElementById("cancelEditProfile").onclick = () => {
     behavior: "smooth"
   });
 };
+// OPEN MANAGE ROLES
+const manageRolesBtn =
+  document.getElementById("manageRolesBtn");
+
+const manageRolesSection =
+  document.getElementById("manageRolesSection");
+
+const manageRolesList =
+  document.getElementById("manageRolesList");
+
+manageRolesBtn.onclick = () => {
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
+
+  if (!profile) {
+    alert("Hakuna taarifa za akaunti zilizopatikana.");
+    return;
+  }
+
+  const availableRoles = [
+    "Farmer",
+    "Buyer",
+    "Seller",
+    "Input Supplier",
+    "Transporter",
+    "Processor",
+    "Warehouse Operator",
+    "Service Provider"
+  ];
+
+  manageRolesList.replaceChildren();
+
+  availableRoles.forEach(role => {
+    const label = document.createElement("label");
+    label.className = "role-option";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "manageRoles";
+    checkbox.value = role;
+    checkbox.checked = profile.roles.includes(role);
+
+    label.appendChild(checkbox);
+    label.appendChild(
+      document.createTextNode(" " + role)
+    );
+
+    manageRolesList.appendChild(label);
+  });
+
+  manageRolesSection.hidden = false;
+
+  manageRolesSection.scrollIntoView({
+    behavior: "smooth"
+  });
+};
 // AGROVEX PAGE NAVIGATION
 
 const accountPage = document.getElementById("accountPage");
