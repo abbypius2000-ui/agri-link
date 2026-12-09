@@ -310,6 +310,41 @@ manageRolesBtn.onclick = () => {
   const profile = JSON.parse(
     localStorage.getItem("agrovexProfile")
   );
+  // SAVE MANAGED ROLES
+document.getElementById("saveRolesBtn").onclick = () => {
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
+
+  if (!profile) {
+    alert("Hakuna taarifa za akaunti zilizopatikana.");
+    return;
+  }
+
+  const selectedRoles = Array.from(
+    manageRolesList.querySelectorAll(
+      'input[name="manageRoles"]:checked'
+    )
+  ).map(input => input.value);
+
+  if (selectedRoles.length === 0) {
+    alert("Tafadhali chagua angalau jukumu moja.");
+    return;
+  }
+
+  profile.roles = selectedRoles;
+
+  localStorage.setItem(
+    "agrovexProfile",
+    JSON.stringify(profile)
+  );
+
+  loadAccountProfile();
+
+  manageRolesSection.hidden = true;
+
+  alert("Majukumu yako yamehifadhiwa kikamilifu!");
+};
 
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
