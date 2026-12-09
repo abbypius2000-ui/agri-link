@@ -126,6 +126,12 @@ const completedFields = completionFields.filter(
 const completionPercentage = Math.round(
   (completedFields / completionFields.length) * 100
 );
+  // UPDATE PROFILE COMPLETION DISPLAY
+document.querySelector(".completion-progress").style.width =
+  completionPercentage + "%";
+
+document.querySelector(".profile-completion small").textContent =
+  completionPercentage + "% Complete";
 
   document.getElementById("profileFullName").textContent =
     profile.fullName || "Not provided";
