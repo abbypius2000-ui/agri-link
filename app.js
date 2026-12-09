@@ -211,15 +211,15 @@ const editProfileForm = document.getElementById("editProfileForm");
 
 editProfileForm.addEventListener("submit", event => {
   event.preventDefault();
+
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
   
 // CANCEL EDIT PROFILE
 document.getElementById("cancelEditProfile").onclick = () => {
   editProfileSection.hidden = true;
 };
-  const profile = JSON.parse(
-    localStorage.getItem("agrovexProfile")
-  );
-
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
     return;
