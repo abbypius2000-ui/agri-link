@@ -392,6 +392,64 @@ document.getElementById("saveRolesBtn").onclick = () => {
 document.getElementById("cancelRolesBtn").onclick = () => {
   manageRolesSection.hidden = true;
 };
+// OPEN ADD ROLE
+const addRoleBtn = document.getElementById("addRoleBtn");
+const addRoleSection = document.getElementById("addRoleSection");
+const addRoleList = document.getElementById("addRoleList");
+
+addRoleBtn.onclick = () => {
+  const profile = JSON.parse(
+    localStorage.getItem("agrovexProfile")
+  );
+
+  if (!profile) {
+    alert("Hakuna taarifa za akaunti zilizopatikana.");
+    return;
+  }
+
+  const availableRoles = [
+    "Farmer",
+    "Buyer",
+    "Seller",
+    "Input Supplier",
+    "Transporter",
+    "Processor",
+    "Warehouse Operator",
+    "Service Provider"
+  ];
+
+  addRoleList.replaceChildren();
+
+  availableRoles
+    .filter(role => !profile.roles.includes(role))
+    .forEach(role => {
+      const label = document.createElement("label");
+      label.className = "role-option";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "newRoles";
+      checkbox.value = role;
+
+      label.appendChild(checkbox);
+      label.appendChild(
+        document.createTextNode(" " + role)
+      );
+
+      addRoleList.appendChild(label);
+    });
+
+  if (addRoleList.children.length === 0) {
+    alert("Tayari una majukumu yote 8.");
+    return;
+  }
+
+  addRoleSection.hidden = false;
+
+  addRoleSection.scrollIntoView({
+    behavior: "smooth"
+  });
+};
 // AGROVEX PAGE NAVIGATION
 
 const accountPage = document.getElementById("accountPage");
