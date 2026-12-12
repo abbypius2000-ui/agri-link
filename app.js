@@ -410,7 +410,20 @@ document.getElementById("confirmAddRoleBtn").onclick = () => {
 document.getElementById("cancelAddRoleBtn").onclick = () => {
   addRoleSection.hidden = true;
 };
+// OPEN AGROVEX BUSINESS PROFILE
+const manageBusinessBtn =
+  document.getElementById("manageBusinessBtn");
 
+const businessProfileSection =
+  document.getElementById("businessProfileSection");
+
+manageBusinessBtn.onclick = () => {
+  businessProfileSection.hidden = false;
+
+  businessProfileSection.scrollIntoView({
+    behavior: "smooth"
+  });
+};
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
     return;
