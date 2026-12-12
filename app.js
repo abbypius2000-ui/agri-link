@@ -424,6 +424,36 @@ manageBusinessBtn.onclick = () => {
     behavior: "smooth"
   });
 };
+  // SAVE AGROVEX BUSINESS PROFILE
+const businessProfileForm =
+  document.getElementById("businessProfileForm");
+
+businessProfileForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const businessProfile = {
+    businessName:
+      document.getElementById("businessName").value.trim(),
+
+    businessType:
+      document.getElementById("businessType").value,
+
+    businessLocation:
+      document.getElementById("businessLocation").value.trim(),
+
+    businessDescription:
+      document.getElementById("businessDescription").value.trim()
+  };
+
+  localStorage.setItem(
+    "agrovexBusinessProfile",
+    JSON.stringify(businessProfile)
+  );
+
+  alert("Business Profile imehifadhiwa kikamilifu!");
+
+  businessProfileSection.hidden = true;
+});
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
     return;
