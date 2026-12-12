@@ -454,6 +454,10 @@ businessProfileForm.addEventListener("submit", event => {
 
   businessProfileSection.hidden = true;
 });
+  // CANCEL AGROVEX BUSINESS PROFILE
+document.getElementById("cancelBusinessProfile").onclick = () => {
+  businessProfileSection.hidden = true;
+};
   if (!profile) {
     alert("Hakuna taarifa za akaunti zilizopatikana.");
     return;
