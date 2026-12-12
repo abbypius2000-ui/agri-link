@@ -175,7 +175,58 @@
   </button>
 </div>
 <!-- END AGROVEX ADD ROLE SECTION -->
+<!-- AGROVEX BUSINESS PROFILE FORM -->
+<div id="businessProfileSection" class="account-card" hidden>
+  <h3>🏢 My Business Profile</h3>
+  <p>Enter your business information.</p>
 
+  <form id="businessProfileForm">
+
+    <label for="businessName">Business Name</label>
+    <input
+      type="text"
+      id="businessName"
+      required
+      placeholder="Enter business name">
+
+    <label for="businessType">Business Type</label>
+    <select id="businessType" required>
+      <option value="">Select business type</option>
+      <option value="Farm">Farm / Shamba</option>
+      <option value="Agribusiness">Agribusiness</option>
+      <option value="Company">Company</option>
+      <option value="Cooperative">Cooperative</option>
+      <option value="Individual Business">Individual Business</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="businessLocation">Business Location</label>
+    <input
+      type="text"
+      id="businessLocation"
+      required
+      placeholder="Region, District">
+
+    <label for="businessDescription">Business Description</label>
+    <textarea
+      id="businessDescription"
+      rows="4"
+      placeholder="Describe your business"></textarea>
+
+    <button type="submit" class="primary">
+      Save Business Profile
+    </button>
+
+    <button
+      type="button"
+      class="secondary"
+      id="cancelBusinessProfile">
+      Cancel
+    </button>
+
+  </form>
+</div>
+<!-- END AGROVEX BUSINESS PROFILE FORM -->
   <div class="account-card">
     <h3>🏢 Business Profile</h3>
     <p>Manage your business information and verification.</p>
